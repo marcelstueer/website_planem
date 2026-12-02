@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { SeoSection } from "@/components/SeoSection";
 import { SiteImage } from "@/components/SiteImage";
+import { StellplatzCheck } from "@/components/StellplatzCheck";
 import observationImage from "@/assets/mobility-real.jpg.asset.json";
 
 const TITLE = "Mobilitätskonzepte für Architekten | Stellplätze sparen";
@@ -14,6 +15,7 @@ const faqs = [
   { q: "Ist ein Mobilitätskonzept in meiner Kommune verpflichtend oder freiwillig?", a: "Das regelt die jeweilige Stellplatzsatzung. Immer mehr Kommunen verlangen ein Mobilitätskonzept als Teil des Stellplatznachweises in der Baugenehmigung oder erlauben damit eine Abweichung vom Regelschlüssel. Häufig ist es ein freiwilliges Instrument, das sich wirtschaftlich deutlich lohnt." },
   { q: "Was kostet die Erstellung eines Mobilitätskonzepts im Vergleich zur Einsparung?", a: "Die Kosten richten sich nach Projektgröße und Abstimmungsaufwand. Da ein einzelner Tiefgaragenstellplatz oft 20.000 bis 40.000 Euro in der Herstellung kostet, amortisiert sich ein Mobilitätskonzept in der Regel bereits mit wenigen eingesparten Stellplätzen." },
   { q: "Welche Förderungen gibt es aktuell für Ladeinfrastruktur?", a: "Auf Bundesebene steht mit dem Programm „Ladeinfrastruktur in Mehrparteienhäusern“ des BMV ein Volumen von bis zu 500 Millionen Euro bereit. Hinzu kommen Landesprogramme wie progres.nrw oder Charge@BW. Wir zeigen Ihnen, welche Programme für Ihr Vorhaben infrage kommen." },
+  { q: "Wie funktioniert der Stellplatzcheck?", a: "Der Stellplatzcheck zeigt zur Orientierung, welche Spielräume eine Stellplatzsatzung eröffnen kann – am Beispiel der Düsseldorfer Stellplatzsatzung. Ihre Eingaben werden nicht gespeichert und nicht übertragen. Das Ergebnis ist nicht rechtsverbindlich; in Ihrer Kommune gelten eigene Regeln, über die die zuständige Bauaufsichtsbehörde entscheidet." },
   { q: "Wie lange dauert die Erstellung eines Mobilitätskonzepts?", a: "Je nach Umfang und Abstimmungsbedarf mit der Kommune in der Regel einige Wochen. Idealerweise wird das Konzept früh in der Entwurfsphase begonnen, damit die Ergebnisse direkt in die Planung der Tiefgarage und Außenanlagen einfließen." },
 ];
 
@@ -137,6 +139,7 @@ function MobilityConceptPage() {
                 <Button asChild size="lg"><Link to="/kontakt">Kostenlose Erstberatung <ArrowRight /></Link></Button>
                 <Button asChild size="lg" variant="outline"><a href="#ablauf">Ablauf ansehen</a></Button>
               </div>
+              <p className="mt-5 text-sm"><a href="#stellplatzcheck" className="text-muted-foreground underline underline-offset-4 hover:text-primary">Stellplatzcheck ausprobieren</a></p>
             </div>
           </div>
           <ul className="mt-16 grid border-y border-border sm:grid-cols-2 lg:grid-cols-4">
@@ -181,7 +184,11 @@ function MobilityConceptPage() {
         </div>
       </Section>
 
-      <Section id="methodik" label="03 / Methodik" title="Unsere Methodik: die Nutzeranalyse">
+      <Section id="stellplatzcheck" label="03 / Check" title="Stellplatzreduzierungscheck: so rechnet eine Kommune">
+        <StellplatzCheck />
+      </Section>
+
+      <Section id="methodik" label="04 / Methodik" title="Unsere Methodik: die Nutzeranalyse" muted>
         <div className="max-w-2xl space-y-5 leading-8 text-muted-foreground">
           <p>Grundlage jedes Konzepts ist eine <strong className="font-medium text-foreground">sozioökonomische Nutzeranalyse</strong>. Haushaltsgröße, Einkommensstruktur, Altersverteilung und die Pkw-Besitzquote im Quartier fließen gemeinsam mit der Lage und dem ÖPNV-Angebot in die Bedarfsermittlung ein.</p>
           <p>Daraus ergibt sich, wie viele Stellplätze tatsächlich benötigt werden und welche besonderen Erfordernisse bestehen – etwa für Familien, Senior:innen oder gewerbliche Nutzungen.</p>
@@ -202,7 +209,7 @@ function MobilityConceptPage() {
         </ul>
       </Section>
 
-      <Section id="foerderung" label="04 / Förderung" title="Fördermittel, mitgedacht" muted>
+      <Section id="foerderung" label="05 / Förderung" title="Fördermittel, mitgedacht">
         <div className="grid gap-px border border-border bg-border md:grid-cols-2">
           <div className="bg-background p-7">
             <h3 className="font-medium">Bund: Ladeinfrastruktur in Mehrparteienhäusern</h3>
@@ -217,7 +224,7 @@ function MobilityConceptPage() {
         <p className="mt-4 text-xs text-muted-foreground">Quelle: <a className="underline hover:text-foreground" href="https://www.solarserver.de/2026/03/27/500-mio-euro-fuer-ladepunkte-neue-foerderung-fuer-mehrparteienhaeuser-startet/" target="_blank" rel="noopener noreferrer">BMV, Masterplan Ladeinfrastruktur 2030 (via solarserver.de)</a></p>
       </Section>
 
-      <Section id="ablauf" label="05 / Ablauf" title="In sechs Schritten zum genehmigungsfähigen Konzept">
+      <Section id="ablauf" label="06 / Ablauf" title="In sechs Schritten zum genehmigungsfähigen Konzept" muted>
         <ol className="grid gap-px border border-border bg-border sm:grid-cols-2 lg:grid-cols-3">
           {steps.map((s, i) => (
             <li key={s} className="bg-background p-6">
@@ -229,7 +236,7 @@ function MobilityConceptPage() {
         <p className="mt-6 flex items-center gap-2 text-sm text-muted-foreground"><FileCheck2 className="size-4 text-primary" strokeWidth={1.25} /> Ergebnis: ein fertiges Mobilitätskonzept als Bestandteil Ihres Bauantrags.</p>
       </Section>
 
-      <Section label="06 / FAQ" title="Häufige Fragen zum Mobilitätskonzept" muted>
+      <Section label="07 / FAQ" title="Häufige Fragen zum Mobilitätskonzept">
         <Accordion type="single" collapsible className="border-t border-border">
           {faqs.map((f, i) => (
             <AccordionItem key={f.q} value={`f${i}`}>
