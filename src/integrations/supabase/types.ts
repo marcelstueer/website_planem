@@ -18,7 +18,7 @@ export type Database = {
         Row: {
           chart_type: string
           created_at: string
-          data: Json
+          data: NonNullable<Json>
           icon: string | null
           id: string
           image_url: string | null
@@ -30,10 +30,11 @@ export type Database = {
           unit: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           chart_type?: string
           created_at?: string
-          data?: Json
+          data?: NonNullable<Json>
           icon?: string | null
           id?: string
           image_url?: string | null
@@ -48,7 +49,7 @@ export type Database = {
         Update: {
           chart_type?: string
           created_at?: string
-          data?: Json
+          data?: NonNullable<Json>
           icon?: string | null
           id?: string
           image_url?: string | null
@@ -82,6 +83,7 @@ export type Database = {
           segment: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           analytics_consent?: boolean
           created_at?: string
@@ -133,6 +135,7 @@ export type Database = {
           size_bytes: number | null
           url: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           description?: string
@@ -164,6 +167,7 @@ export type Database = {
           short_text: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           featured?: boolean
@@ -189,6 +193,7 @@ export type Database = {
           updated_at: string
           value: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           key: string
@@ -218,6 +223,7 @@ export type Database = {
           updated_at: string
           url: string | null
         }
+        ComputedFields: never
         Insert: {
           ai_label?: boolean
           anthracite_filter?: boolean
@@ -255,6 +261,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
