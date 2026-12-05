@@ -1,116 +1,111 @@
-# Neue Seite „Für Architekten & Planer"
+# Leistungsseiten entschlacken: Übersicht plus Unterseiten
 
-## Ziel
-Eine eigene Seite für Architekten, Bauplaner und Planungsbüros aus Münster, Münsterland, Ostwestfalen (Bielefeld, Gütersloh) und Osnabrücker Land. Sie beginnt beim Problem des Planers und führt zu „Gespräch anfragen" mit vorbelegter Zielgruppe „Architekt / Planungsbüro".
+## 1. Bestandsaufnahme (aus dem Code gezählt, Wortzahlen grob)
 
-## Aufbau der Seite (von oben nach unten)
-1. **Einstieg (Problem des Planers):** Eyebrow „Für Architekten & Planer", Überschrift zum Beispiel „Ihr Bauantrag stockt am Stellplatznachweis?". Kurzer Text: Stellplatzschlüssel, Energieanforderungen oder Förderfristen bremsen das Projekt, und Sie brauchen einen Ansprechpartner, der Nachweise liefert. Knopf „Gespräch anfragen" und Link „Erst kurz prüfen: Betrifft mich das?".
-2. **Drei Leistungsbereiche** mit Piktogramm, je 3 Auslöser als „Betrifft das Sie?"-Liste und einem Link zur Detailseite:
-   - Mobilitätskonzepte zur Stellplatzreduzierung (zum Beispiel: Die Stellplatzsatzung verlangt mehr Plätze, als das Grundstück hergibt / Die Bauaufsicht fordert ein Mobilitätskonzept / Ladeinfrastruktur muss mitgeplant werden) → Mobilitätskonzepte
-   - Fördermittelbegleitung (zum Beispiel: Der Bauherr fragt nach Förderung / Antrag muss vor Auftragsvergabe gestellt werden / Unklar, welches Programm passt) → Energieeffizienzberatung, Abschnitt Förderung
-   - Bedarfsausweise für Nichtwohngebäude: „planem stellt sie selbst aus." (Korrektur: ohne Partner) → Bedarfsausweis-Seite und Aktuelles-Beitrag
-   Formulierungen vorsichtig („kann", „je nach Projekt"), mit Hinweis „Allgemeine Information, keine Rechtsberatung" beim Bedarfsausweis.
-3. **Partner-Hinweis:** Kurzer Kasten „Partner für Wohngebäude": Reinhardt Energieberatung, Georg Reinhardt, Gebäudeenergieberater, Ingenieur für Erneuerbare Energien M.Sc. Ohne Logo (grauer Platzhalter) und ohne Link, bis beides vorliegt. Link zur Partnerseite.
-4. **Ablauf in vier Schritten** mit Piktogrammen: Erstgespräch (kostenlos und unverbindlich, auch zum Kennenlernen) → Einordnung des Projekts → Vorschlag → Umsetzung.
-5. **Antwortzeit und Nachhaken:** „Wir antworten in der Regel innerhalb von ein bis zwei Werktagen." Darunter dezent: „Noch nichts gehört? Haken Sie gern nach." mit Knopf „Erinnern Sie mich", der das Kontaktformular mit Anliegen „Erinnerung an meine Anfrage" und Zielgruppe Architekt öffnet.
-6. **Einsatzgebiet:** nur Münster, Münsterland, Ostwestfalen (Bielefeld, Gütersloh), Osnabrücker Land. Düsseldorf wird nicht genannt.
-7. **Abschluss-Leiste** „Gespräch anfragen" und **einklappbarer SEO-Abschnitt** wie auf den anderen Unterseiten.
+| Seite | Abschnitte | Text ca. | Urteil |
+| --- | --- | --- | --- |
+| /leistungen | 3 | 380 Wörter | schlank, bleibt |
+| /leistungen/mobilitaetskonzepte | 11 (Hero, 7 nummerierte, CTA, Baustellenfoto, Hintergrund) plus Stellplatzcheck | 1.250 Wörter plus Rechner | überladen |
+| /leistungen/bedarfsausweis | 10 (Hero, Betrifft-das-Sie, Check, Termine, Änderungen, § 40 mit Diagramm, Unterstützung, FAQ, Quellen, CTA) | 1.000 Wörter | lang, aber ein Thema |
+| /leistungen/energieberatung | 7 | 675 Wörter | mittel |
+| /fuer-architekten | 6 | 730 Wörter | in Ordnung, bleibt |
+| /aktuelles | 8, überwiegend Karussells | 290 Wörter | in Ordnung, bleibt |
 
-Alle Texte der Seite schreibe ich selbst; Sie lesen sie bitte gegen. Keine Kundenstimmen, Referenzen oder Zahlen.
+Wirklich überladen ist nur Mobilitätskonzepte. Bedarfsausweis und Energieberatung zeigen beide den Abschnitt zu § 40 mit demselben Diagramm; das ist die eigentliche Doppelung dort.
 
-## Wiederverwendete Bausteine
-- `SiteShell` (Rahmen, Menü, Fußzeile, kommt automatisch)
-- `AffectsYou` für die Auslöser-Listen, `ContactCta` für alle Knöpfe, `CtaBand` als Abschluss
-- `AffectsCheck` als kurzer 3-Fragen-Check für Planer (optional, siehe Entscheidungen)
-- `SeoSection` mit eigenem Textschlüssel `seo.architekten` (im Admin bearbeitbar, fällt sonst auf den gemeinsamen Text zurück)
-- `SectionHeading`, vorhandene Lucide-Piktogramme (Ruler, ParkingCircle, HandCoins, FileCheck, MessagesSquare, Search, Lightbulb, Hammer)
-- `partners.ts` für den Partner-Kasten (eine Datenquelle für Seite und Partnerseite)
-- `useSiteTexts` für Überschriften/Einleitung, damit sie im Admin änderbar sind
+## 2. Zielstruktur
 
-## Route und Navigation
-- Neue Adresse: **/fuer-architekten** (Datei `src/routes/fuer-architekten.tsx`). Eigene Seite statt Unterseite von Leistungen, weil sie eine Zielgruppe anspricht, nicht eine Leistung.
-- **Menü:** neuer Punkt „Für Architekten" zwischen „Leistungen" und „Über planem" (Desktop und Handy).
-- **Fußzeile:** neue Spalte oder Zeile „Für Architekten & Planer" unter Kontakt.
-- **Leistungen-Übersicht:** Hinweisband „Sie planen ein Bauprojekt? Alles für Architekten & Planer →".
-- **Startseite:** Optional ein dezenter Link im Abschnitt „Gemeinsam zum passenden Konzept".
-- **AudienceTiles:** Die Kachel „Architekt / Planungsbüro" führt künftig auf /fuer-architekten statt direkt ins Formular (die anderen Kacheln bleiben beim Formular). Die Komponente ist auf der Startseite derzeit nicht eingebunden; die Änderung wirkt, sobald sie wieder irgendwo verwendet wird.
+### Mobilitätskonzepte
+Übersicht `/leistungen/mobilitaetskonzepte`:
+1. Hero mit den vier Nutzenpunkten (Knopf „Ablauf ansehen" bleibt, Textlink führt zum Stellplatzrechner)
+2. Grundlagen, auf maximal drei Sätze aus dem vorhandenen Text gekürzt, mit BBSR-Quelle
+3. Teaser-Kacheln zu den Unterseiten (Piktogramm, ein Satz, „Mehr erfahren")
+4. Ablauf in sechs Schritten (bleibt hier: kurz, führt zur Anfrage, `#ablauf` bleibt gültig)
+5. Drei FAQ: verpflichtend oder freiwillig, Dauer, mögliche Einsparung
+6. Schluss-CTA, Baustellenfoto, einklappbarer Hintergrund
 
-## Partnerseite (partners.ts / showPartners)
-- `Partner`-Typ: `url` wird optional, neues optionales Feld `rolle`.
-- Platzhalter 1–3 entfernen, einziger Eintrag: Name „Reinhardt Energieberatung", rolle „Georg Reinhardt, Gebäudeenergieberater, Ingenieur für Erneuerbare Energien M.Sc.", Beschreibung nur aus bestätigten Fakten: „Ansprechpartner für Energieausweise und Energieberatung bei Wohngebäuden." Kein Logo, keine URL.
-- `showPartners` bleibt wie es ist: Sobald kein Name mehr mit „Platzhalter" beginnt, erscheinen Menüpunkt und Partnerseite automatisch.
-- `partner.tsx`: Link „Zur Website" nur zeigen, wenn eine URL hinterlegt ist; grauer Logo-Platzhalter bleibt, bis das Logo kommt. Seitentitel „Partner & Referenzen" → „Partner" (es gibt keine Referenzen).
-- `/partner` und `/fuer-architekten` werden in die Prerender-Liste aufgenommen (bisher fehlt /partner dort).
+Unterseiten:
+- `/leistungen/mobilitaetskonzepte/stellplatzrechner`: Stellplatzcheck mit Hinweisen, Düsseldorf-Einordnung, Quellen, Anfrage-Knöpfen und der FAQ „Wie funktioniert der Stellplatzcheck?"
+- `/leistungen/mobilitaetskonzepte/wirtschaftlichkeit`: Rechenbeispiel, Fließtext, Quelle, FAQ „Was kostet die Erstellung …"
+- `/leistungen/mobilitaetskonzepte/methodik`: Nutzeranalyse, Diagramm, Bausteine
 
-## Statische Erzeugung beim Build
-- Beide Adressen in `vite.config.ts` unter `pages` eintragen; die automatische Erkennung bleibt aus.
-- Die Seite nutzt keine Serverfunktionen: Texte haben feste Standardwerte im Code, Admin-Texte werden im Browser nachgeladen.
-- Nach dem Umbau: Build ausführen und prüfen, dass `.output/public/fuer-architekten/index.html` und `partner/index.html` entstehen und den Seitentext enthalten; interne Links prüfen; Browser-Test Desktop/Handy, inklusive Klick auf „Gespräch anfragen" (Zielgruppe vorbelegt) und „Erinnern Sie mich".
+Verbesserung gegenüber Ihrem Vorschlag:
+- Förderung ist mit zwei Kacheln und einem Absatz zu dünn für eine eigene Seite. Empfehlung: als kurzer Block auf der Übersicht lassen (mit ihrer FAQ). Eine eigene Seite `/foerderung` ist möglich, wäre aber die schwächste (Variante B).
+- Keine eigene FAQ-Seite. Jede Frage steht genau einmal, dort wo sie thematisch hingehört.
+- Jede Unterseite endet mit „Gespräch anfragen" und Links zu den Nachbarseiten.
 
-## SEO
-- Titel (unter 60 Zeichen): „Für Architekten & Planer in Münster | planem" (44 Zeichen)
-- Beschreibung (unter 155): „Stellplatznachweis, Fördermittel, Bedarfsausweis: planem unterstützt Architekten und Planer in Münster, Münsterland und Ostwestfalen." (≈135 Zeichen)
-- og:title, og:description, og:type, twitter:card; kein og:image (nur gebündeltes Bild).
+### Energieberatung und Bedarfsausweis
+Keine Unterseiten. Stattdessen:
+- § 40 mit Diagramm nur noch auf einer der beiden Seiten vollständig, auf der anderen zwei Sätze mit Link.
+- Bedarfsausweis: Quellen einklappbar, sonst unverändert.
 
-## Bitte entscheiden
-1. Adresse **/fuer-architekten** und Menüname „Für Architekten" in Ordnung, oder lieber unter Leistungen einordnen?
-2. Soll die AudienceTiles-Kachel auf die neue Seite führen (Vorschlag) oder weiterhin direkt ins Formular?
-3. Kurzer Planer-Check (3 Ja/Nein-Fragen) einbauen oder weglassen, um die Seite schlank zu halten?
-4. Welche Förderthemen soll ich nennen (zum Beispiel BAFA/KfW für Nichtwohngebäude, Ladeinfrastruktur NRW)? Ohne Vorgabe bleibe ich allgemein.
-5. „Erinnern Sie mich" öffnet nur das vorbereitete Formular, keine automatische Erinnerung. Reicht das vorerst?
-6. Partner-Beschreibung: (erledigt: Wohngebäude-Beschreibung), oder möchten Sie einen eigenen Satz liefern?
-7. Soll es ein Titelbild geben? Ohne eigenes Foto nutze ich ein vorhandenes Bild aus der Bibliothek (mit Anthrazit-Filter und Logo).
+/leistungen, /aktuelles, /fuer-architekten: keine Strukturänderung, nur Linkziele anpassen.
 
----
+## 3. Technik und Risiken
 
-# Teil 2: Niederländische Seite /nl
+**Routen (damit die Übersicht kein Layout wird):**
+```text
+src/routes/leistungen.mobilitaetskonzepte.tsx                    nur <Outlet /> (wie leistungen.tsx)
+src/routes/leistungen.mobilitaetskonzepte.index.tsx              Übersicht, createFileRoute("/leistungen/mobilitaetskonzepte/")
+src/routes/leistungen.mobilitaetskonzepte.stellplatzrechner.tsx
+src/routes/leistungen.mobilitaetskonzepte.wirtschaftlichkeit.tsx
+src/routes/leistungen.mobilitaetskonzepte.methodik.tsx
+```
+Der heutige Seiteninhalt wandert in die Index-Datei. Die Adresse der Übersicht ändert sich nicht.
 
-## Ziel
-Eine Netzwerk- und Vertrauensseite auf Niederländisch: planem lernt gern von der niederländischen Mobilitätspraxis und möchte dieses Wissen in deutsche Projekte einbringen. Kein Verkaufsprospekt. Alle niederländischen Texte werden im Code und auf der Seite (nur im Admin sichtbar) als **„Entwurf – muttersprachliche Prüfung ausstehend"** gekennzeichnet.
+**Prerendering:** Jede Unterseite in die `pages`-Liste in vite.config.ts. Nach dem Build prüfen, dass `.output/public/leistungen/mobilitaetskonzepte/<unterseite>/index.html` existiert und den Seitentext enthält, und dass die Übersicht weiterhin erzeugt wird. Die vorhandene .htaccess liefert solche Ordner bereits aus.
 
-## Aufbau (Texte auf Niederländisch, Entwurf)
-1. **Vorstellung:** „Ingenieursbureau uit Münster" mit den drei Leistungen (mobiliteitsconcepten voor parkeerreductie, begeleiding bij subsidies, energielabels op basis van berekening voor utiliteitsgebouwen). Klarer Satz: „Onze diensten leveren wij in Duitsland."
-2. **„Waarom Nederland?"**: persönliche, allgemeine Haltung (lernen von der Praxis bei Fiets, Parkeren, Openbaar Vervoer), ohne Zahlen oder Projekte. Sichtbar markierter Platzhalter: „[Marcel ergänzt konkrete Beispiele]".
-3. **„Kennisoverdracht"**: mögliche Themen als Liste, ausdrücklich als „mogelijke thema's" formuliert (zum Beispiel Parkeernormen und Parkeerreductie, Mobiliteitshubs, fietsparkeren bij utiliteitsbouw, deelmobiliteit in nieuwbouwprojecten). Kennzeichnung „TODO: von Marcel zu bestätigen".
-4. **Uitnodiging tot uitwisseling:** an niederländische Planer, Gemeinden und Beratungsbüros, die sich vernetzen oder Veranstaltungen teilen möchten. Knopf „Neem contact op" → deutsches Kontaktformular mit Anliegen „Austausch Niederlande".
-5. **Links zu deutschen Seiten** (gekennzeichnet „Duitstalig"): Leistungen, Für Architekten & Planer (sobald Teil 1 umgesetzt ist), Bedarfsausweis.
-6. **SEO-Abschnitt** auf Niederländisch (eigener Textschlüssel `seo.nl`, im Admin bearbeitbar).
+**Ankerlinks:** Ein Anker (alles nach #) erreicht den Server nie, .htaccess kann ihn nicht umleiten. Lösung in zwei Teilen:
+- Alle internen Links umstellen. Gefunden:
+  - Leistungen-Seite, drei Mobilitäts-Kacheln: `#grundlagen`, `#kostenvorteile`, `#foerderung`
+  - Kundenstern auf „Über planem": `#foerderung`, `#kostenvorteile`
+  - Hero der Mobilitätsseite: `#ablauf`, `#stellplatzcheck`
+  - Startseite, Footer, Aktuelles, Architekten-Seite: keine Anker auf die Mobilitätsseite (Architekten-Seite verlinkt nur die Seite selbst)
+- Für alte Lesezeichen und geteilte Links: kleine Weiterleitung im Browser auf der Übersicht. `#stellplatzcheck` → Stellplatzrechner, `#kostenvorteile` → Wirtschaftlichkeit, `#methodik` → Methodik. `#grundlagen`, `#ablauf` und `#foerderung` bleiben auf der Übersicht bestehen.
 
-Keine niederländischen Projekte, Partner, Behörden, Studien oder Kennzahlen.
+**Redirects per .htaccess:** Keine nötig, weil keine bestehende Adresse entfällt. Sollte der Adressname des Rechners später geändert werden, kommt eine 301-Zeile in public/.htaccess. Der Kontaktformular-Wert „Stellplatzreduzierungscheck" bleibt unverändert.
 
-## Wiederverwendete Bausteine
-- `SiteShell` (Menü/Fußzeile bleiben deutsch; auf /nl kleiner Zusatz-Link „Deutsch")
-- `SectionHeading`, `CtaBand` (mit Knopftext „Neem contact op" – dafür erhält `ContactCta`/`CtaBand` einen optionalen Knopftext, Standard bleibt „Gespräch anfragen")
-- `SeoSection` mit `contentKey="seo.nl"`
-- `useSiteTexts` für Admin-editierbare Absätze, mit niederländischen Standardtexten im Code
-- vorhandene Piktogramme (Bike, ParkingCircle, Lightbulb, Handshake, Users)
+**Title, Description, Breadcrumbs:** Jede Unterseite bekommt eigenen Titel (unter 60 Zeichen), eigene Description (unter 155 Zeichen), eigene og-Angaben und eine sichtbare Brotkrumenzeile (Leistungen / Mobilitätskonzepte / Unterseite) plus BreadcrumbList-JSON-LD. Titel und Description formuliere ich nur aus vorhandenem Text.
 
-## Navigation und Sprachwechsel
-- Fußzeile: dezenter Link „NL · Nederlands" unter „Rechtliches"; Desktop-Menü rechts ein kleines „NL" neben dem Knopf (im Handy-Menü als letzte Zeile).
-- Auf /nl umgekehrt „DE · Deutsch" zur Startseite.
-- Deutsch bleibt Standard, keine automatische Weiterleitung nach Browsersprache.
+**JSON-LD:** Service bleibt nur auf der Übersicht. FAQPage steht nur auf Seiten, auf denen die Fragen sichtbar sind, und enthält genau diese Fragen. Die FAQ liegen als eine Liste mit Seitenzuordnung in `src/lib`, damit nichts doppelt gepflegt wird.
 
-## Sprache und hreflang
-- Heute steht `lang="de"` fest im Grundgerüst. Plan: das Grundgerüst liest die aktuelle Adresse und setzt `lang="nl"` auf /nl, sonst `de`. So steht es bereits im statisch erzeugten HTML.
-- hreflang: auf /nl und auf der Startseite gegenseitige Verweise (`de` → /, `nl` → /nl, `x-default` → /). Für absolute Adressen nutze ich die Hauptdomain; dazu brauche ich Ihre Entscheidung (siehe unten).
-- Titel (unter 60): „planem – mobiliteit & kennisoverdracht uit Münster" (≈50 Zeichen)
-- Beschreibung (unter 155): „Ingenieursbureau uit Münster dat leert van de Nederlandse mobiliteitspraktijk en kennis wil delen. Diensten worden in Duitsland geleverd." (≈140 Zeichen)
-- og:locale `nl_NL`, og:title/description, og:type, twitter:card.
+**Doppelte Inhalte:** Jeder Absatz existiert nur einmal. Die Übersicht bekommt gekürzte Teaser statt Kopien. Jede Seite erhält einen Canonical-Verweis auf sich selbst (heute hat keine Seite einen; siehe Entscheidung 6).
 
-## Cookie-Banner
-Vorschlag: Auf /nl zeigt der Banner eine niederländische Kurzfassung (zwei Sätze + Knöpfe „Alleen noodzakelijk" / „Alles accepteren" / „Instellingen") und einen Satz „De volledige privacyverklaring is in het Duits." mit Link zur deutschen Datenschutzseite. Die Logik bleibt identisch, nur die Texte wechseln. Alternative: Banner bleibt auch auf /nl deutsch.
+**Weitere Risiken:**
+- Im Admin zugeordnete Diagramme hängen an der Adresse; sie bleiben auf der Übersicht, bis sie umgehängt werden.
+- Die Unternavigation darf die Übersicht nicht als „aktiv" markieren, wenn eine Unterseite offen ist.
+- Routing-Regel für AGENTS.md: Leistungsseiten mit Unterseiten bestehen aus Outlet-Datei plus Index-Datei.
 
-## Kontaktformular
-- Bleibt deutsch. Neuer Hinweis „U mag ook in het Nederlands schrijven." erscheint nur, wenn man von /nl kommt und ein Schalter im Code aktiv ist (`SHOW_NL_HINT`, Standard **aus**, markiert mit TODO: Bestätigen, ob Antworten auf Niederländisch möglich sind).
+**Stellplatzrechner für weitere Kommunen vorbereiten:**
+```text
+src/lib/stellplatz/kommunen/duesseldorf.ts   Name, Satzungsstand, Quellen, Maßnahmen, Regeln (Obergrenze, Schwelle, Fahrradersatz, Rundung), Kennzeichen „nur Beispiel, kein Einsatzgebiet"
+src/lib/stellplatz/kommunen/index.ts          Liste der Kommunen
+src/lib/stellplatz-check.ts                   Rechenfunktionen nehmen die Regeln der Kommune entgegen
+```
+Der Rechner zeigt eine Kommunen-Auswahl erst, wenn mehr als eine Kommune hinterlegt ist. Hinweistexte und Quellen kommen aus der Kommunen-Datei. Die bestehenden Tests (N=8, 24, 80, 100) müssen unverändert grün bleiben. Eine neue Kommune ist dann eine neue Datei plus Test, nach Ihrer fachlichen Prüfung der Satzung.
 
-## Statische Erzeugung
-- `/nl` in die Prerender-Liste in `vite.config.ts` eintragen; keine Serverfunktionen, Standardtexte im Code.
-- Nach dem Build prüfen: `.output/public/nl/index.html` existiert, enthält `lang="nl"`, die hreflang-Verweise und den Seitentext; Browser-Test Desktop/Handy inkl. Sprachwechsel und „Neem contact op".
+## 4. Navigation
+Einverstanden: Unterseiten nicht ins Hauptmenü. Auf der Übersicht Teaser-Kacheln, auf jeder Unterseite Brotkrumen und darunter eine kleine Unternavigation (Übersicht, Stellplatzrechner, Wirtschaftlichkeit, Methodik), am Handy seitlich wischbar, aktuelle Seite markiert. Ergänzung: am Seitenende „Weiter mit …" zur nächsten Unterseite. Der Baustein wird so gebaut, dass er später für andere Leistungen wiederverwendbar ist.
 
-## Bitte entscheiden (NL-Seite)
-1. Hauptdomain für hreflang und Kanonik: planem.de?
-2. Cookie-Banner auf /nl niederländisch (Vorschlag) oder deutsch lassen?
-3. Sprachwechsel „NL" im Menü **und** in der Fußzeile, oder nur in der Fußzeile?
-4. Sollen Admin-Texte der NL-Seite editierbar sein (Vorschlag) oder fest im Code bleiben, bis sie geprüft sind?
-5. Wer prüft die niederländischen Texte, und darf die Seite vorher schon veröffentlicht werden (dann mit `noindex`, bis geprüft)?
-6. Reihenfolge: zuerst Architekten-Seite (Teil 1), dann /nl? Der Link auf „Für Architekten & Planer" funktioniert erst danach.
+## 5. Pakete und Aufwand
+Schätzung anhand vergleichbarer Aufträge in diesem Projekt (je 3 bis 5 Credits); tatsächlicher Verbrauch kann abweichen.
+
+| Paket | Inhalt | Credits ca. |
+| --- | --- | --- |
+| 1 | Routen umbauen, Unterseite Stellplatzrechner, Unternavigation und Brotkrumen, Prerender, Links und Anker-Weiterleitung, Build-Prüfung | 4 bis 5 |
+| 2 | Unterseiten Wirtschaftlichkeit und Methodik, Übersicht kürzen, Teaser-Kacheln, FAQ verteilen, JSON-LD | 4 bis 5 |
+| 3 | Rechner auf Kommunen-Dateien umstellen (ohne neue Kommune) | 3 bis 4 |
+| 4 | Energieberatung und Bedarfsausweis: § 40 nur einmal, Quellen einklappen | 2 bis 3 |
+| 5 | Canonical-Verweise auf allen Seiten, Kacheln auf /leistungen prüfen | 1 bis 2 |
+
+Gesamt ca. 14 bis 19 Credits. Nach jedem Paket: Build, Typen, statische Ausgabe, Links und Formular prüfen.
+
+## 6. Offene Entscheidungen für den Inhaber
+1. **Schalter Architekten-Seite:** Im Auftrag steht, SHOW_ARCHITEKTEN_PAGE bleibe false. Er steht seit der Freigabe „unter Leistungen veröffentlichen" auf true, die Seite ist im Menü verlinkt. So lassen oder wieder verstecken? Ohne Antwort ändere ich daran nichts. SHOW_NL_PAGE ist false und bleibt so.
+2. **Adressname:** „stellplatzrechner" oder „stellplatzcheck"? Das Werkzeug heißt auf der Seite „Stellplatzreduzierungscheck" und ist ausdrücklich eine Orientierung; „Rechner" kann mehr versprechen. Die Adresse sollte danach nicht mehr wechseln.
+3. **Förderung:** kurzer Block auf der Übersicht (Empfehlung) oder eigene Unterseite?
+4. **Baustellenfoto mit Text:** am Ende der Übersicht lassen (Empfehlung) oder auf die Methodik-Seite?
+5. **§ 40 mit Diagramm:** vollständig auf Bedarfsausweis oder auf Energieberatung?
+6. **Hauptadresse für Suchmaschinen:** Die Seite ist unter der IONOS-Domain und unter planem.lovable.app erreichbar. Welche Domain soll als Original gelten?
+7. **Vorhandene Zahlen:** Die Mobilitätsseite nennt „bis zu 40 / 70 Prozent", „20.000 bis 40.000 Euro je Tiefgaragenplatz", das Münchner Rechenbeispiel, „500 Millionen Euro", „Start April 2026" und Charge@BW (Baden-Württemberg, kein Einsatzgebiet). Ich verschiebe sie unverändert. Auf eigenen Unterseiten und in deren Titeln stehen sie prominenter; bitte bestätigen, dass sie belegt sind, oder sagen, was vorsichtiger formuliert werden soll. Die bestehende Description („bis zu 70% weniger Stellplätze") bleibt bis dahin unangetastet.
+8. **Admin-Texte:** Die Texte der Mobilitätsseite stehen heute fest im Code. Sollen die neuen Teaser und Unterseiten-Einleitungen im Admin bearbeitbar werden (eigenes Paket, ca. 3 Credits)?
