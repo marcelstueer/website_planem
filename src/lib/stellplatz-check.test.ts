@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { MEASURES, bikeReplacement, costExample, parseWhole, suspendable, tenPercentCeil } from "./stellplatz-check";
+import { MEASURES, bayLayout, bikeReplacement, costExample, parseWhole, suspendable, tenPercentCeil } from "./stellplatz-check";
 
 describe("Stellplatzreduzierungscheck", () => {
   it("lists the eight measures of Anlage 4, only Fahrgemeinschaft needs more than 50 employees", () => {
@@ -39,5 +39,32 @@ describe("Stellplatzreduzierungscheck", () => {
   });
   it("cost example is a plain multiplication", () => {
     expect(costExample(10, 25000)).toBe(250000);
+  });
+  const count = (l: ReturnType<typeof bayLayout>, state: string) => l.bays.filter((b) => b === state).length;
+  it("N=80 with one measure and bike replacement: 80 -> 72 -> 52, one symbol per space", () => {
+    const l = bayLayout(80, 1, true);
+    expect(l).toMatchObject({ perSymbol: 1, suspended: 8, replaced: 20, afterMeasures: 72, remaining: 52 });
+    expect([count(l, "car"), count(l, "bike"), count(l, "green")]).toEqual([52, 20, 8]);
+  });
+  it("more measures do not add up: still at most 10 %", () => {
+    expect(bayLayout(80, 8, false).suspended).toBe(8);
+    expect(bayLayout(80, 1, false).suspended).toBe(8);
+  });
+  it("no measure chosen: nothing is suspended", () => {
+    const l = bayLayout(40, 0, false);
+    expect(l.suspended).toBe(0);
+    expect(count(l, "car")).toBe(40);
+  });
+  it("N<=10: measures suspend nothing", () => {
+    const l = bayLayout(8, 3, false);
+    expect(l.suspended).toBe(0);
+    expect(count(l, "green")).toBe(0);
+  });
+  it("large N scales to at most 100 symbols", () => {
+    const l = bayLayout(2000, 2, true);
+    expect(l.perSymbol).toBe(20);
+    expect(l.bays).toHaveLength(100);
+    expect([count(l, "car"), count(l, "bike"), count(l, "green")]).toEqual([65, 25, 10]);
+    expect(bayLayout(101, 1, false).perSymbol).toBe(2);
   });
 });

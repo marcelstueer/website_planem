@@ -51,3 +51,31 @@ export function bikeReplacement(n: number): { replaced: number; bikeSpaces: numb
 export function costExample(spaces: number, costPerSpace: number): number {
   return spaces * costPerSpace;
 }
+
+export type BayState = "car" | "bike" | "green";
+export type BayLayout = {
+  /** Wie viele Stellplätze ein Symbol darstellt (1, solange n ≤ maxSymbols). */
+  perSymbol: number;
+  /** Zustand je Symbol: erst verbleibende Kfz-Stellplätze, dann Fahrradersatz, dann ausgesetzte Fläche. */
+  bays: readonly BayState[];
+  /** Aussetzbar nach § 3 Abs. 7: 0 ohne Maßnahme oder bei n ≤ 10. Mehr Maßnahmen erhöhen den Wert nicht. */
+  suspended: number;
+  /** Durch Fahrradabstellplätze ersetzbar nach § 3 Abs. 8: 0, wenn nicht gewählt. */
+  replaced: number;
+  afterMeasures: number;
+  remaining: number;
+};
+
+/** Verteilt die Parkbuchten der Grafik auf die drei Zustände. Rechnet nur mit den Funktionen oben. */
+export function bayLayout(n: number, measureCount: number, bikeOn: boolean, maxSymbols = 100): BayLayout {
+  const suspended = measureCount > 0 ? (suspendable(n) ?? 0) : 0;
+  const replaced = bikeOn ? bikeReplacement(n).replaced : 0;
+  const perSymbol = Math.max(1, Math.ceil(n / maxSymbols));
+  const total = Math.ceil(n / perSymbol);
+  const symbols = (spaces: number) => (spaces === 0 ? 0 : Math.max(1, Math.round(spaces / perSymbol)));
+  const green = Math.min(symbols(suspended), total);
+  const bike = Math.min(symbols(replaced), total - green);
+  const bays: BayState[] = [];
+  for (let i = 0; i < total; i += 1) bays.push(i < total - green - bike ? "car" : i < total - green ? "bike" : "green");
+  return { perSymbol, bays, suspended, replaced, afterMeasures: n - suspended, remaining: n - suspended - replaced };
+}
