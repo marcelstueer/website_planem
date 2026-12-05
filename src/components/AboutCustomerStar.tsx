@@ -10,7 +10,7 @@ const NODES: CustomerNode[] = [
   { icon: Building2, label: "Gebäudeenergie", detail: "Kosten langfristig senken", href: "/leistungen/energieberatung" },
   { icon: Sprout, label: "Nachhaltigkeit", detail: "Zukunftsfähig handeln", href: "/leistungen" },
   { icon: BatteryCharging, label: "E-Mobilität", detail: "Infrastruktur mitdenken", href: "/leistungen/mobilitaetskonzepte#foerderung" },
-  { icon: Scale, label: "Stellplatzreduzierung", detail: "Vorgaben wirtschaftlich lösen", href: "/leistungen/mobilitaetskonzepte#kostenvorteile" },
+  { icon: Scale, label: "Stellplatzreduzierung", detail: "Vorgaben wirtschaftlich lösen", href: "/leistungen/mobilitaetskonzepte/wirtschaftlichkeit" },
   { icon: Route, label: "Mobilitätskonzepte", detail: "Bedarf fundiert planen", href: "/leistungen/mobilitaetskonzepte" },
 ];
 

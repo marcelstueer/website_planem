@@ -27,6 +27,10 @@ import { Route as LeistungenBedarfsausweisRouteImport } from './routes/leistunge
 import { Route as LeistungenEnergieberatungRouteImport } from './routes/leistungen.energieberatung'
 import { Route as LeistungenMobilitaetskonzepteRouteImport } from './routes/leistungen.mobilitaetskonzepte'
 import { Route as ApiPublicContactNotifyRouteImport } from './routes/api/public/contact-notify'
+import { Route as LeistungenMobilitaetskonzepteIndexRouteImport } from './routes/leistungen.mobilitaetskonzepte.index'
+import { Route as LeistungenMobilitaetskonzepteMethodikRouteImport } from './routes/leistungen.mobilitaetskonzepte.methodik'
+import { Route as LeistungenMobilitaetskonzepteStellplatzcheckRouteImport } from './routes/leistungen.mobilitaetskonzepte.stellplatzcheck'
+import { Route as LeistungenMobilitaetskonzepteWirtschaftlichkeitRouteImport } from './routes/leistungen.mobilitaetskonzepte.wirtschaftlichkeit'
 import { Route as LovableEmailTransactionalPreviewRouteImport } from './routes/lovable/email/transactional/preview'
 
 const IndexRoute = IndexRouteImport.update({
@@ -123,6 +127,30 @@ const ApiPublicContactNotifyRoute = ApiPublicContactNotifyRouteImport.update({
   path: '/api/public/contact-notify',
   getParentRoute: () => rootRouteImport,
 } as any)
+const LeistungenMobilitaetskonzepteIndexRoute =
+  LeistungenMobilitaetskonzepteIndexRouteImport.update({
+    id: '/',
+    path: '/',
+    getParentRoute: () => LeistungenMobilitaetskonzepteRoute,
+  } as any)
+const LeistungenMobilitaetskonzepteMethodikRoute =
+  LeistungenMobilitaetskonzepteMethodikRouteImport.update({
+    id: '/methodik',
+    path: '/methodik',
+    getParentRoute: () => LeistungenMobilitaetskonzepteRoute,
+  } as any)
+const LeistungenMobilitaetskonzepteStellplatzcheckRoute =
+  LeistungenMobilitaetskonzepteStellplatzcheckRouteImport.update({
+    id: '/stellplatzcheck',
+    path: '/stellplatzcheck',
+    getParentRoute: () => LeistungenMobilitaetskonzepteRoute,
+  } as any)
+const LeistungenMobilitaetskonzepteWirtschaftlichkeitRoute =
+  LeistungenMobilitaetskonzepteWirtschaftlichkeitRouteImport.update({
+    id: '/wirtschaftlichkeit',
+    path: '/wirtschaftlichkeit',
+    getParentRoute: () => LeistungenMobilitaetskonzepteRoute,
+  } as any)
 const LovableEmailTransactionalPreviewRoute =
   LovableEmailTransactionalPreviewRouteImport.update({
     id: '/lovable/email/transactional/preview',
@@ -145,10 +173,14 @@ export interface FileRoutesByFullPath {
   '/aktuelles/veranstaltungen': typeof AktuellesVeranstaltungenRoute
   '/leistungen/bedarfsausweis': typeof LeistungenBedarfsausweisRoute
   '/leistungen/energieberatung': typeof LeistungenEnergieberatungRoute
-  '/leistungen/mobilitaetskonzepte': typeof LeistungenMobilitaetskonzepteRoute
+  '/leistungen/mobilitaetskonzepte': typeof LeistungenMobilitaetskonzepteRouteWithChildren
   '/aktuelles/': typeof AktuellesIndexRoute
   '/leistungen/': typeof LeistungenIndexRoute
   '/api/public/contact-notify': typeof ApiPublicContactNotifyRoute
+  '/leistungen/mobilitaetskonzepte/methodik': typeof LeistungenMobilitaetskonzepteMethodikRoute
+  '/leistungen/mobilitaetskonzepte/stellplatzcheck': typeof LeistungenMobilitaetskonzepteStellplatzcheckRoute
+  '/leistungen/mobilitaetskonzepte/wirtschaftlichkeit': typeof LeistungenMobilitaetskonzepteWirtschaftlichkeitRoute
+  '/leistungen/mobilitaetskonzepte/': typeof LeistungenMobilitaetskonzepteIndexRoute
   '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
 }
 export interface FileRoutesByTo {
@@ -164,10 +196,13 @@ export interface FileRoutesByTo {
   '/aktuelles/veranstaltungen': typeof AktuellesVeranstaltungenRoute
   '/leistungen/bedarfsausweis': typeof LeistungenBedarfsausweisRoute
   '/leistungen/energieberatung': typeof LeistungenEnergieberatungRoute
-  '/leistungen/mobilitaetskonzepte': typeof LeistungenMobilitaetskonzepteRoute
   '/aktuelles': typeof AktuellesIndexRoute
   '/leistungen': typeof LeistungenIndexRoute
   '/api/public/contact-notify': typeof ApiPublicContactNotifyRoute
+  '/leistungen/mobilitaetskonzepte/methodik': typeof LeistungenMobilitaetskonzepteMethodikRoute
+  '/leistungen/mobilitaetskonzepte/stellplatzcheck': typeof LeistungenMobilitaetskonzepteStellplatzcheckRoute
+  '/leistungen/mobilitaetskonzepte/wirtschaftlichkeit': typeof LeistungenMobilitaetskonzepteWirtschaftlichkeitRoute
+  '/leistungen/mobilitaetskonzepte': typeof LeistungenMobilitaetskonzepteIndexRoute
   '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
 }
 export interface FileRoutesById {
@@ -186,10 +221,14 @@ export interface FileRoutesById {
   '/aktuelles/veranstaltungen': typeof AktuellesVeranstaltungenRoute
   '/leistungen/bedarfsausweis': typeof LeistungenBedarfsausweisRoute
   '/leistungen/energieberatung': typeof LeistungenEnergieberatungRoute
-  '/leistungen/mobilitaetskonzepte': typeof LeistungenMobilitaetskonzepteRoute
+  '/leistungen/mobilitaetskonzepte': typeof LeistungenMobilitaetskonzepteRouteWithChildren
   '/aktuelles/': typeof AktuellesIndexRoute
   '/leistungen/': typeof LeistungenIndexRoute
   '/api/public/contact-notify': typeof ApiPublicContactNotifyRoute
+  '/leistungen/mobilitaetskonzepte/methodik': typeof LeistungenMobilitaetskonzepteMethodikRoute
+  '/leistungen/mobilitaetskonzepte/stellplatzcheck': typeof LeistungenMobilitaetskonzepteStellplatzcheckRoute
+  '/leistungen/mobilitaetskonzepte/wirtschaftlichkeit': typeof LeistungenMobilitaetskonzepteWirtschaftlichkeitRoute
+  '/leistungen/mobilitaetskonzepte/': typeof LeistungenMobilitaetskonzepteIndexRoute
   '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
 }
 export interface FileRouteTypes {
@@ -213,6 +252,10 @@ export interface FileRouteTypes {
     | '/aktuelles/'
     | '/leistungen/'
     | '/api/public/contact-notify'
+    | '/leistungen/mobilitaetskonzepte/methodik'
+    | '/leistungen/mobilitaetskonzepte/stellplatzcheck'
+    | '/leistungen/mobilitaetskonzepte/wirtschaftlichkeit'
+    | '/leistungen/mobilitaetskonzepte/'
     | '/lovable/email/transactional/preview'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -228,10 +271,13 @@ export interface FileRouteTypes {
     | '/aktuelles/veranstaltungen'
     | '/leistungen/bedarfsausweis'
     | '/leistungen/energieberatung'
-    | '/leistungen/mobilitaetskonzepte'
     | '/aktuelles'
     | '/leistungen'
     | '/api/public/contact-notify'
+    | '/leistungen/mobilitaetskonzepte/methodik'
+    | '/leistungen/mobilitaetskonzepte/stellplatzcheck'
+    | '/leistungen/mobilitaetskonzepte/wirtschaftlichkeit'
+    | '/leistungen/mobilitaetskonzepte'
     | '/lovable/email/transactional/preview'
   id:
     | '__root__'
@@ -253,6 +299,10 @@ export interface FileRouteTypes {
     | '/aktuelles/'
     | '/leistungen/'
     | '/api/public/contact-notify'
+    | '/leistungen/mobilitaetskonzepte/methodik'
+    | '/leistungen/mobilitaetskonzepte/stellplatzcheck'
+    | '/leistungen/mobilitaetskonzepte/wirtschaftlichkeit'
+    | '/leistungen/mobilitaetskonzepte/'
     | '/lovable/email/transactional/preview'
   fileRoutesById: FileRoutesById
 }
@@ -400,6 +450,34 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicContactNotifyRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/leistungen/mobilitaetskonzepte/': {
+      id: '/leistungen/mobilitaetskonzepte/'
+      path: '/'
+      fullPath: '/leistungen/mobilitaetskonzepte/'
+      preLoaderRoute: typeof LeistungenMobilitaetskonzepteIndexRouteImport
+      parentRoute: typeof LeistungenMobilitaetskonzepteRoute
+    }
+    '/leistungen/mobilitaetskonzepte/methodik': {
+      id: '/leistungen/mobilitaetskonzepte/methodik'
+      path: '/methodik'
+      fullPath: '/leistungen/mobilitaetskonzepte/methodik'
+      preLoaderRoute: typeof LeistungenMobilitaetskonzepteMethodikRouteImport
+      parentRoute: typeof LeistungenMobilitaetskonzepteRoute
+    }
+    '/leistungen/mobilitaetskonzepte/stellplatzcheck': {
+      id: '/leistungen/mobilitaetskonzepte/stellplatzcheck'
+      path: '/stellplatzcheck'
+      fullPath: '/leistungen/mobilitaetskonzepte/stellplatzcheck'
+      preLoaderRoute: typeof LeistungenMobilitaetskonzepteStellplatzcheckRouteImport
+      parentRoute: typeof LeistungenMobilitaetskonzepteRoute
+    }
+    '/leistungen/mobilitaetskonzepte/wirtschaftlichkeit': {
+      id: '/leistungen/mobilitaetskonzepte/wirtschaftlichkeit'
+      path: '/wirtschaftlichkeit'
+      fullPath: '/leistungen/mobilitaetskonzepte/wirtschaftlichkeit'
+      preLoaderRoute: typeof LeistungenMobilitaetskonzepteWirtschaftlichkeitRouteImport
+      parentRoute: typeof LeistungenMobilitaetskonzepteRoute
+    }
     '/lovable/email/transactional/preview': {
       id: '/lovable/email/transactional/preview'
       path: '/lovable/email/transactional/preview'
@@ -424,17 +502,42 @@ const AktuellesRouteWithChildren = AktuellesRoute._addFileChildren(
   AktuellesRouteChildren,
 )
 
+interface LeistungenMobilitaetskonzepteRouteChildren {
+  LeistungenMobilitaetskonzepteMethodikRoute: typeof LeistungenMobilitaetskonzepteMethodikRoute
+  LeistungenMobilitaetskonzepteStellplatzcheckRoute: typeof LeistungenMobilitaetskonzepteStellplatzcheckRoute
+  LeistungenMobilitaetskonzepteWirtschaftlichkeitRoute: typeof LeistungenMobilitaetskonzepteWirtschaftlichkeitRoute
+  LeistungenMobilitaetskonzepteIndexRoute: typeof LeistungenMobilitaetskonzepteIndexRoute
+}
+
+const LeistungenMobilitaetskonzepteRouteChildren: LeistungenMobilitaetskonzepteRouteChildren =
+  {
+    LeistungenMobilitaetskonzepteMethodikRoute:
+      LeistungenMobilitaetskonzepteMethodikRoute,
+    LeistungenMobilitaetskonzepteStellplatzcheckRoute:
+      LeistungenMobilitaetskonzepteStellplatzcheckRoute,
+    LeistungenMobilitaetskonzepteWirtschaftlichkeitRoute:
+      LeistungenMobilitaetskonzepteWirtschaftlichkeitRoute,
+    LeistungenMobilitaetskonzepteIndexRoute:
+      LeistungenMobilitaetskonzepteIndexRoute,
+  }
+
+const LeistungenMobilitaetskonzepteRouteWithChildren =
+  LeistungenMobilitaetskonzepteRoute._addFileChildren(
+    LeistungenMobilitaetskonzepteRouteChildren,
+  )
+
 interface LeistungenRouteChildren {
   LeistungenBedarfsausweisRoute: typeof LeistungenBedarfsausweisRoute
   LeistungenEnergieberatungRoute: typeof LeistungenEnergieberatungRoute
-  LeistungenMobilitaetskonzepteRoute: typeof LeistungenMobilitaetskonzepteRoute
+  LeistungenMobilitaetskonzepteRoute: typeof LeistungenMobilitaetskonzepteRouteWithChildren
   LeistungenIndexRoute: typeof LeistungenIndexRoute
 }
 
 const LeistungenRouteChildren: LeistungenRouteChildren = {
   LeistungenBedarfsausweisRoute: LeistungenBedarfsausweisRoute,
   LeistungenEnergieberatungRoute: LeistungenEnergieberatungRoute,
-  LeistungenMobilitaetskonzepteRoute: LeistungenMobilitaetskonzepteRoute,
+  LeistungenMobilitaetskonzepteRoute:
+    LeistungenMobilitaetskonzepteRouteWithChildren,
   LeistungenIndexRoute: LeistungenIndexRoute,
 }
 
