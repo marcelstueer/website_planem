@@ -158,8 +158,7 @@ export function StellplatzCheck() {
 
           <div className="grid gap-10 lg:grid-cols-2">
             <fieldset className="min-w-0">
-              <legend className="eyebrow mb-2">2 · Maßnahmen nach Anlage 4</legend>
-              <p className="mb-4 text-sm leading-6 text-muted-foreground">Je Maßnahme sieht die Satzung bis zu 10 % der notwendigen Pkw-Stellplätze vor.</p>
+              <legend className="eyebrow mb-4">2 · Maßnahmen nach Anlage 4</legend>
               <Popover open={open} onOpenChange={setOpen}>
                 <PopoverTrigger asChild>
                   <Button type="button" variant="outline" className="h-12 w-full justify-between rounded-none px-4 text-left font-normal">
@@ -209,7 +208,7 @@ export function StellplatzCheck() {
                     <span key={m.id} className={cn("h-2 flex-1 transition-colors duration-300 motion-reduce:transition-none", i < chosen.length ? "bg-primary" : "bg-muted")} />
                   ))}
                 </div>
-                <p className="mt-3 text-sm leading-6 text-muted-foreground">Die Maßnahmen addieren sich nicht: Schon ab der ersten Maßnahme geht es um bis zu 10 % nach § 3 Abs. 7, und dabei bleibt es. Jede weitere Maßnahme stärkt die Begründung, nicht den Prozentsatz. Weitergehende Ermäßigungen nur im Einzelfall über ein Gesamtkonzept.</p>
+                <p className="mt-3 text-sm leading-6 text-muted-foreground">Der Check rechnet vorsichtig mit einmal bis zu 10 % nach § 3 Abs. 7. Die Satzung nennt je Maßnahme bis zu 10 %. Ob mehrere Maßnahmen zusammen angerechnet werden, regelt sie nicht ausdrücklich – das entscheidet die Bauaufsicht im Einzelfall. Jede weitere Maßnahme stärkt in jedem Fall die Begründung. Weitergehende Ermäßigungen nur im Einzelfall über ein Gesamtkonzept.</p>
                 {chosen.length < 2 && <p className="mt-2 text-sm leading-6 text-muted-foreground">Ein qualifiziertes Mobilitätskonzept bündelt meist mehrere Bausteine.</p>}
               </div>
             </fieldset>
@@ -250,6 +249,7 @@ export function StellplatzCheck() {
                 )}
                 <p className="text-muted-foreground sm:mb-2">Kfz-Stellplätze</p>
               </div>
+              <p className="mt-3 text-sm leading-6 text-muted-foreground">Ob Aussetzung (§ 3 Abs. 7) und Fahrradersatz (§ 3 Abs. 8) nebeneinander angewendet werden können, lässt die Satzung offen. Die Darstellung zeigt beide Wege zur Orientierung.</p>
               {chosen.length === 0 && !bike && <p className="mt-3 text-sm leading-6 text-muted-foreground">Wählen Sie oben Maßnahmen oder den Fahrradersatz, dann zeigt die Grafik, was sich bewegen kann.</p>}
 
               <div role="img" aria-label={summary} className="mt-6 bg-[#DCDFE0] p-3 sm:p-4">
