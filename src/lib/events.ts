@@ -18,4 +18,14 @@ export type SiteEvent = {
   url: string;
 };
 
-export const events: SiteEvent[] = [];
+export const events: SiteEvent[] = [
+  {
+    date: "2026-12-10",
+    time: "10:00–15:30 Uhr",
+    title: "Mobilitätstag.NRW 2026",
+    organizer: "Mobilitätstag.NRW",
+    location: "Düsseldorf, Ministerium für Umwelt, Naturschutz und Verkehr NRW",
+    text: "Treffpunkt für Kommunen und Unternehmen rund um betriebliches Mobilitätsmanagement in NRW. Marcel Stüer ist vor Ort – sprechen Sie ihn gern zu Mobilitätskonzepten und Stellplatzreduzierung an.",
+    url: "https://www.mobilitaetstag.nrw/",
+  },
+];
