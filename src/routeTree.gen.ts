@@ -21,6 +21,7 @@ import { Route as NlRouteImport } from './routes/nl'
 import { Route as PartnerRouteImport } from './routes/partner'
 import { Route as UeberPlanemRouteImport } from './routes/ueber-planem'
 import { Route as AktuellesIndexRouteImport } from './routes/aktuelles.index'
+import { Route as AktuellesFoerderprogrammeRouteImport } from './routes/aktuelles.foerderprogramme'
 import { Route as AktuellesVeranstaltungenRouteImport } from './routes/aktuelles.veranstaltungen'
 import { Route as LeistungenIndexRouteImport } from './routes/leistungen.index'
 import { Route as LeistungenBedarfsausweisRouteImport } from './routes/leistungen.bedarfsausweis'
@@ -93,6 +94,12 @@ const AktuellesIndexRoute = AktuellesIndexRouteImport.update({
   path: '/',
   getParentRoute: () => AktuellesRoute,
 } as any)
+const AktuellesFoerderprogrammeRoute =
+  AktuellesFoerderprogrammeRouteImport.update({
+    id: '/foerderprogramme',
+    path: '/foerderprogramme',
+    getParentRoute: () => AktuellesRoute,
+  } as any)
 const AktuellesVeranstaltungenRoute =
   AktuellesVeranstaltungenRouteImport.update({
     id: '/veranstaltungen',
@@ -170,6 +177,7 @@ export interface FileRoutesByFullPath {
   '/nl': typeof NlRoute
   '/partner': typeof PartnerRoute
   '/ueber-planem': typeof UeberPlanemRoute
+  '/aktuelles/foerderprogramme': typeof AktuellesFoerderprogrammeRoute
   '/aktuelles/veranstaltungen': typeof AktuellesVeranstaltungenRoute
   '/leistungen/bedarfsausweis': typeof LeistungenBedarfsausweisRoute
   '/leistungen/energieberatung': typeof LeistungenEnergieberatungRoute
@@ -193,6 +201,7 @@ export interface FileRoutesByTo {
   '/nl': typeof NlRoute
   '/partner': typeof PartnerRoute
   '/ueber-planem': typeof UeberPlanemRoute
+  '/aktuelles/foerderprogramme': typeof AktuellesFoerderprogrammeRoute
   '/aktuelles/veranstaltungen': typeof AktuellesVeranstaltungenRoute
   '/leistungen/bedarfsausweis': typeof LeistungenBedarfsausweisRoute
   '/leistungen/energieberatung': typeof LeistungenEnergieberatungRoute
@@ -218,6 +227,7 @@ export interface FileRoutesById {
   '/nl': typeof NlRoute
   '/partner': typeof PartnerRoute
   '/ueber-planem': typeof UeberPlanemRoute
+  '/aktuelles/foerderprogramme': typeof AktuellesFoerderprogrammeRoute
   '/aktuelles/veranstaltungen': typeof AktuellesVeranstaltungenRoute
   '/leistungen/bedarfsausweis': typeof LeistungenBedarfsausweisRoute
   '/leistungen/energieberatung': typeof LeistungenEnergieberatungRoute
@@ -245,6 +255,7 @@ export interface FileRouteTypes {
     | '/nl'
     | '/partner'
     | '/ueber-planem'
+    | '/aktuelles/foerderprogramme'
     | '/aktuelles/veranstaltungen'
     | '/leistungen/bedarfsausweis'
     | '/leistungen/energieberatung'
@@ -268,6 +279,7 @@ export interface FileRouteTypes {
     | '/nl'
     | '/partner'
     | '/ueber-planem'
+    | '/aktuelles/foerderprogramme'
     | '/aktuelles/veranstaltungen'
     | '/leistungen/bedarfsausweis'
     | '/leistungen/energieberatung'
@@ -292,6 +304,7 @@ export interface FileRouteTypes {
     | '/nl'
     | '/partner'
     | '/ueber-planem'
+    | '/aktuelles/foerderprogramme'
     | '/aktuelles/veranstaltungen'
     | '/leistungen/bedarfsausweis'
     | '/leistungen/energieberatung'
@@ -408,6 +421,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AktuellesIndexRouteImport
       parentRoute: typeof AktuellesRoute
     }
+    '/aktuelles/foerderprogramme': {
+      id: '/aktuelles/foerderprogramme'
+      path: '/foerderprogramme'
+      fullPath: '/aktuelles/foerderprogramme'
+      preLoaderRoute: typeof AktuellesFoerderprogrammeRouteImport
+      parentRoute: typeof AktuellesRoute
+    }
     '/aktuelles/veranstaltungen': {
       id: '/aktuelles/veranstaltungen'
       path: '/veranstaltungen'
@@ -489,11 +509,13 @@ declare module '@tanstack/react-router' {
 }
 
 interface AktuellesRouteChildren {
+  AktuellesFoerderprogrammeRoute: typeof AktuellesFoerderprogrammeRoute
   AktuellesVeranstaltungenRoute: typeof AktuellesVeranstaltungenRoute
   AktuellesIndexRoute: typeof AktuellesIndexRoute
 }
 
 const AktuellesRouteChildren: AktuellesRouteChildren = {
+  AktuellesFoerderprogrammeRoute: AktuellesFoerderprogrammeRoute,
   AktuellesVeranstaltungenRoute: AktuellesVeranstaltungenRoute,
   AktuellesIndexRoute: AktuellesIndexRoute,
 }

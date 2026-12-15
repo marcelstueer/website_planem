@@ -28,6 +28,7 @@ export default defineConfig({
       { path: "/ueber-planem" },
       { path: "/aktuelles" },
       { path: "/aktuelles/veranstaltungen" },
+      { path: "/aktuelles/foerderprogramme" },
       { path: "/kontakt" },
       { path: "/impressum" },
       { path: "/datenschutz" },
