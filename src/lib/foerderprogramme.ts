@@ -44,6 +44,26 @@ const STAND = "15.12.2026";
 
 export const foerderprogramme: Foerderprogramm[] = [
   {
+    id: "kommunalrichtlinie-nki",
+    titel: "Klimaschutz in Kommune und Verein – bis zu 90 % Zuschuss vom Bund (Kommunalrichtlinie)",
+    neu: true,
+    zielgruppen: ["kommunen"],
+    thema: "mobilitaet",
+    situation: "Die Beleuchtung in Sporthalle, Bauhof oder Schule ist veraltet und verbraucht viel Strom. Fahrräder stehen ungeordnet vor Rathaus, Schule oder Bahnhof, und für das Thema Mobilität fehlt im Haus die Zeit, es strukturiert anzugehen. Gleichzeitig ist das Budget knapp.",
+    hilfe: "Wir klären mit Ihnen, welche Maßnahmen förderfähig sind und sich lohnen – von der Fokusberatung zum Thema Mobilität über die Planung von Radabstellanlagen und Mobilitätsstationen bis zur energetischen Bewertung der Hallenbeleuchtung. Für den Antrag liefern wir die fachlichen Grundlagen, zum Beispiel den Nachweis der geforderten Treibhausgaseinsparung.",
+    vorteil: "Der Bund übernimmt je nach Maßnahme 25 bis 70 % der Kosten, finanzschwache Kommunen erhalten bis zu 90 %. Anträge sind ganzjährig möglich: Sie starten, sobald der Bedarf da ist, ohne auf ein Förderfenster zu warten.",
+    eckdaten: [
+      "Fördergeber: Bund, Nationale Klimaschutzinitiative (BMUKN); Projektträger: ZUG gGmbH",
+      "Für: Kommunen und ihre Betriebe und Einrichtungen, Unternehmen mit mind. 25 % kommunaler Beteiligung, Zweckverbände, gemeinnützige Träger sowie gemeinnützige Vereine für die von ihnen betriebenen Einrichtungen (z. B. Sporthallen)",
+      "Sanierung Innen- und Hallenbeleuchtung: 25 % (finanzschwache Kommunen 40 %), mind. 50 % Treibhausgaseinsparung",
+      "Fokusberatung, z. B. zum Thema Mobilität: 70 % (finanzschwache Kommunen 90 %)",
+      "Radabstellanlagen und Mobilitätsstationen: 50 % (finanzschwache Kommunen 65 %)",
+      "Anträge ganzjährig; Richtlinie gilt bis 31.12.2027 (Beihilfen nach AGVO bis 30.06.2027)",
+    ],
+    quelleUrl: "https://www.klimaschutz.de/sites/default/files/dateien/241010%20KRL2024_bf.pdf",
+    stand: "16.12.2026",
+  },
+  {
     id: "progres-ladeinfrastruktur-konzept",
     titel: "Bis zu 90 % Zuschuss für das Ladeinfrastruktur-Konzept Ihrer Kommune (progres.nrw)",
     neu: true,
