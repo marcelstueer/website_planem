@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { ArrowRight, AtSign, FlaskConical, Linkedin, Mic, PenLine } from "lucide-react";
+import { ArrowRight, AtSign, CalendarDays, FlaskConical, Linkedin, Mic, PenLine, BadgeEuro } from "lucide-react";
 import type { ComponentType, ReactNode } from "react";
 import { useSiteTexts } from "@/lib/site-data";
 import { DEFAULT_FEATURED_ID, HELP_MAX, SHORT_MAX, feedEntries, truncateWords, useNewsMeta, type NewsEntry, type NewsMeta, type NewsSource } from "@/lib/news-feed";
@@ -11,6 +11,8 @@ const SOURCES: Record<NewsSource, { label: string; icon: ComponentType<{ classNa
   linkedin: { label: "LinkedIn", icon: Linkedin },
   podcast: { label: "Podcast", icon: Mic },
   blog: { label: "Blog", icon: PenLine },
+  foerderprogramm: { label: "Förderprogramm", icon: BadgeEuro },
+  veranstaltung: { label: "Veranstaltung", icon: CalendarDays },
 };
 
 const formatDate = (iso: string) => {
@@ -35,32 +37,28 @@ function NewsCard({ entry, meta, large }: { entry: NewsEntry; meta?: NewsMeta | 
   </>;
   const cls = cn("group flex h-full flex-col bg-background p-6 transition-colors hover:bg-secondary/60", large && "border-l-4 border-primary md:p-10");
   return entry.internal
-    ? <Link to={entry.href as "/"} className={cls}>{body}</Link>
+    ? <Link to={entry.href as "/"} {...(entry.hash ? { hash: entry.hash } : {})} className={cls}>{body}</Link>
     : <a href={entry.href} target="_blank" rel="noopener" className={cls}>{body}</a>;
 }
 
 export function HomeNews() {
   const { text } = useSiteTexts();
   const meta = useNewsMeta();
-  if (meta.isError) return null;
 
   const shell = (content: ReactNode) => (
     <section className="border-y border-border bg-secondary py-16 md:py-20" aria-labelledby="home-news">
       <div className="site-container">
         <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
           <div><p className="eyebrow">Aktuelles</p><h2 id="home-news" className="mt-3 text-3xl font-light md:text-4xl">Was gerade wichtig ist.</h2></div>
-          <Link to="/aktuelles" className="inline-flex items-center gap-1 text-sm font-semibold text-primary hover:underline">Alle Aktuellen Themen <ArrowRight className="size-4" /></Link>
+          <div className="flex flex-wrap gap-x-5 gap-y-3">
+            <Link to="/aktuelles/foerderprogramme" className="inline-flex items-center gap-1 text-sm font-semibold text-primary hover:underline">Förderprogramme <ArrowRight className="size-4" /></Link>
+            <Link to="/aktuelles/veranstaltungen" className="inline-flex items-center gap-1 text-sm font-semibold text-primary hover:underline">Veranstaltungen <ArrowRight className="size-4" /></Link>
+            <Link to="/aktuelles" className="inline-flex items-center gap-1 text-sm font-semibold text-primary hover:underline">Alle Aktuellen Themen <ArrowRight className="size-4" /></Link>
+          </div>
         </div>
         {content}
       </div>
     </section>
-  );
-
-  if (meta.isPending) return shell(
-    <div aria-hidden="true" className="space-y-px">
-      <div className="h-56 animate-pulse bg-background/70" />
-      <div className="grid gap-px md:grid-cols-4">{[0, 1, 2, 3].map((i) => <div key={i} className="h-44 animate-pulse bg-background/70" />)}</div>
-    </div>,
   );
 
   const entries = feedEntries(text);
@@ -68,7 +66,7 @@ export function HomeNews() {
   const metas = meta.data ?? {};
   const featuredId = Object.values(metas).find((m) => m.featured)?.id ?? DEFAULT_FEATURED_ID;
   const featured = entries.find((e) => e.id === featuredId) ?? entries[0]!;
-  const rest = entries.filter((e) => e.id !== featured.id).slice(0, 4);
+  const rest = entries.filter((e) => e.id !== featured.id);
 
   return shell(
     <div className="animate-in fade-in duration-700">

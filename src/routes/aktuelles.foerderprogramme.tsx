@@ -64,7 +64,7 @@ function FoerderprogrammePage() {
         <div className="mt-5 border border-border bg-secondary p-8"><p className="text-lg font-light">Zu dieser Auswahl ist derzeit kein Programm eingetragen.</p></div>
       ) : (
         <ul className="mt-5 grid gap-8">
-          {list.map((p) => <li key={p.id} className="border border-border bg-background p-6 md:p-10">
+          {list.map((p) => <li key={p.id} id={p.id} className="scroll-mt-24 border border-border bg-background p-6 md:p-10">
             {p.neu && <span className="mb-4 inline-flex border border-primary px-3 py-1 text-xs font-semibold uppercase tracking-[.16em] text-primary">Neu</span>}
             <h2 className="max-w-4xl text-2xl font-light leading-tight md:text-3xl">{p.titel}</h2>
             <div className="mt-6 grid gap-8 lg:grid-cols-[1.4fr_1fr]">

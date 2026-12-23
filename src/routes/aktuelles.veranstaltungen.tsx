@@ -31,7 +31,7 @@ function EventsPage() {
         <div className="border border-border bg-secondary p-8"><p className="text-lg font-light">Derzeit sind keine Termine eingetragen. Schauen Sie gern bald wieder vorbei.</p></div>
       ) : (
         <ul className="grid gap-px bg-border md:grid-cols-2">
-          {upcoming.map((e) => <li key={e.date + e.title} className="flex flex-col bg-background p-6">
+          {upcoming.map((e) => <li key={e.date + e.title} id={`veranstaltung-${e.date}-${encodeURIComponent(e.title)}`} className="scroll-mt-24 flex flex-col bg-background p-6">
             <p className="flex items-center gap-2 text-sm font-semibold text-primary"><CalendarDays className="size-4" />{fmt(e.date)}{e.time ? `, ${e.time}` : ""}</p>
             <h2 className="mt-3 text-2xl font-light">{e.title}</h2>
             <p className="mt-1 flex items-center gap-2 text-sm text-muted-foreground"><MapPin className="size-4" />{e.location} · {e.organizer}</p>
