@@ -74,6 +74,7 @@ export type Database = {
           lead_source: string | null
           message: string | null
           name: string
+          notified_at: string | null
           organization: string | null
           phone: string | null
           privacy_accepted: boolean
@@ -94,6 +95,7 @@ export type Database = {
           lead_source?: string | null
           message?: string | null
           name: string
+          notified_at?: string | null
           organization?: string | null
           phone?: string | null
           privacy_accepted: boolean
@@ -113,6 +115,7 @@ export type Database = {
           lead_source?: string | null
           message?: string | null
           name?: string
+          notified_at?: string | null
           organization?: string | null
           phone?: string | null
           privacy_accepted?: boolean

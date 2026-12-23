@@ -22,6 +22,13 @@
       "when": 1793864545208,
       "tag": "0002_architekten_content",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1798010022429,
+      "tag": "0003_harden_has_role_and_contact_notify",
+      "breakpoints": true
     }
   ]
 }
