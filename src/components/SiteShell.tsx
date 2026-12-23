@@ -16,7 +16,7 @@ const navigation = [
 export function SiteShell({ children }: { children: ReactNode }) {
   const [open, setOpen] = useState(false);
   return (
-    <div className="min-h-screen bg-background text-foreground">
+    <div className="min-h-screen bg-background pb-[calc(5rem_+_env(safe-area-inset-bottom))] text-foreground sm:pb-0">
       <header className="sticky top-0 z-50 border-b border-border/70 bg-background/95 backdrop-blur-md">
         <div className="site-container flex h-20 items-center justify-between gap-6">
           <Link to="/" aria-label="planem Startseite" onClick={() => setOpen(false)}>
@@ -105,6 +105,11 @@ export function SiteShell({ children }: { children: ReactNode }) {
         </div>
         <div className="border-t border-ink-border"><div className="site-container py-5 text-xs text-ink-muted">© {new Date().getFullYear()} planem. Alle Rechte vorbehalten.</div></div>
       </footer>
+      <nav aria-label="Schnellkontakt" className="fixed inset-x-0 bottom-0 z-40 border-t border-border bg-background/95 px-5 pt-3 pb-[calc(0.75rem_+_env(safe-area-inset-bottom))] backdrop-blur-md sm:hidden">
+        <Button asChild className="h-12 w-full">
+          <Link to="/kontakt" onClick={() => setOpen(false)}>Gespräch anfragen <ArrowUpRight /></Link>
+        </Button>
+      </nav>
     </div>
   );
 }

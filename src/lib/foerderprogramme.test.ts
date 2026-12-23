@@ -23,6 +23,16 @@ describe("Förderprogramme", () => {
   it("belegt das Kontaktformular mit der ersten Zielgruppe vor", () => {
     expect(foerderprogramme.map((p) => KONTAKT_SEGMENT[p.zielgruppen[0]!])).toEqual(["kommune", "kommune", "unternehmen", "kommune", "kommune", "unternehmen", "unternehmen"]);
   });
+  it("sucht ohne Beachtung der Großschreibung in Titel, Text und Eckdaten", () => {
+    expect(filterProgramme(foerderprogramme, "alle", "alle", "  HALLENBELEUCHTUNG  ").map((p) => p.id)).toEqual(["kommunalrichtlinie-nki"]);
+    expect(filterProgramme(foerderprogramme, "alle", "alle", "ZUG gGmbH").map((p) => p.id)).toEqual(["kommunalrichtlinie-nki"]);
+    expect(filterProgramme(foerderprogramme, "alle", "alle", "nichtvorhandenerbegriff")).toEqual([]);
+    expect(filterProgramme(foerderprogramme, "alle", "alle", "   ")).toEqual(foerderprogramme);
+  });
+  it("kombiniert Suchbegriff und beide Kategorien", () => {
+    expect(filterProgramme(foerderprogramme, "unternehmen", "energieeffizienz", "Heizlast").map((p) => p.id)).toEqual(["kfw-522-422-heizung"]);
+    expect(filterProgramme(foerderprogramme, "unternehmen", "mobilitaet", "Heizlast")).toEqual([]);
+  });
   it("nennt die Quelle als Domain", () => {
     expect(foerderprogramme.map((p) => quelleDomain(p.quelleUrl))).toEqual(["klimaschutz.de", "bra.nrw.de", "bra.nrw.de", "recht.nrw.de", "bmwsb.bund.de", "kfw.de", "bafa.de"]);
   });

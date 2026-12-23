@@ -1,13 +1,19 @@
-import { useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowUpRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
 import { filterProgramme, foerderprogramme, KONTAKT_SEGMENT, quelleDomain, THEMEN, ZIELGRUPPEN, type FoerderThema, type FoerderZielgruppe } from "@/lib/foerderprogramme";
 
 const TITLE = "Förderprogramme für Mobilität und Energieeffizienz | planem";
 const DESC = "Aktuelle Förderprogramme für Kommunen, Unternehmen und Bauherren: Ladeinfrastruktur, Mobilitätsmanagement, Heizung und Energieeffizienz – mit Eckdaten, Quelle und Unterstützung durch planem.";
 
 export const Route = createFileRoute("/aktuelles/foerderprogramme")({
+  validateSearch: (search: Record<string, unknown>): { q?: string; zielgruppe?: string; thema?: string } => ({
+    ...(typeof search["q"] === "string" ? { q: search["q"] } : {}),
+    ...(typeof search["zielgruppe"] === "string" ? { zielgruppe: search["zielgruppe"] } : {}),
+    ...(typeof search["thema"] === "string" ? { thema: search["thema"] } : {}),
+  }),
   head: () => ({ meta: [
     { title: TITLE }, { name: "description", content: DESC },
     { property: "og:title", content: TITLE }, { property: "og:description", content: DESC },
@@ -29,9 +35,14 @@ function Chips<T extends string>({ label, options, value, onChange }: { label: s
 }
 
 function FoerderprogrammePage() {
-  const [zielgruppe, setZielgruppe] = useState<FoerderZielgruppe | "alle">("alle");
-  const [thema, setThema] = useState<FoerderThema | "alle">("alle");
-  const list = filterProgramme(foerderprogramme, zielgruppe, thema);
+  const search = Route.useSearch();
+  const navigate = Route.useNavigate();
+  const zielgruppe = ZIELGRUPPEN.find((z) => z.id === search.zielgruppe)?.id ?? "alle";
+  const thema = THEMEN.find((t) => t.id === search.thema)?.id ?? "alle";
+  const suchbegriff = search.q ?? "";
+  const setZielgruppe = (value: FoerderZielgruppe | "alle") => { void navigate({ search: (prev) => { const { zielgruppe: _old, ...rest } = prev; return { ...rest, ...(value === "alle" ? {} : { zielgruppe: value }) }; }, replace: true, resetScroll: false }); };
+  const setThema = (value: FoerderThema | "alle") => { void navigate({ search: (prev) => { const { thema: _old, ...rest } = prev; return { ...rest, ...(value === "alle" ? {} : { thema: value }) }; }, replace: true, resetScroll: false }); };
+  const list = filterProgramme(foerderprogramme, zielgruppe, thema, suchbegriff);
   return <>
     <section className="bg-ink py-20 text-ink-foreground md:py-28"><div className="site-container grid gap-10 md:grid-cols-[1fr_2fr]">
       <p className="eyebrow !text-brand-light">Aktuelles</p>
@@ -40,6 +51,11 @@ function FoerderprogrammePage() {
     </div></section>
     <section className="py-16 md:py-20"><div className="site-container">
       <div className="grid gap-4 border border-border bg-secondary p-5 md:p-6">
+        <div className="grid gap-2">
+          <Label htmlFor="foerderprogramme-suche">Suchbegriff</Label>
+          <Input id="foerderprogramme-suche" type="search" placeholder="Zum Beispiel Ladeinfrastruktur oder Heizung" value={suchbegriff}
+            onChange={(event) => { const q = event.target.value; void navigate({ search: (prev) => { const { q: _old, ...rest } = prev; return { ...rest, ...(q ? { q } : {}) }; }, replace: true, resetScroll: false }); }} className="max-w-xl bg-background" />
+        </div>
         <Chips label="Zielgruppe" options={ZIELGRUPPEN} value={zielgruppe} onChange={setZielgruppe} />
         <Chips label="Thema" options={THEMEN} value={thema} onChange={setThema} />
       </div>

@@ -1,5 +1,7 @@
 # Roadmap
 
+- [x] Mobile Kontaktleiste auf allen Seiten und Suchbegriff bei Förderprogrammen ergänzen und prüfen
+
 - [x] Seite „Für Architekten & Planer" (versteckt, Schalter SHOW_ARCHITEKTEN_PAGE), Partner Reinhardt Energieberatung (Wohngebäude), AudienceTiles auf Startseite
 - [x] Architekten-Seite freigegeben und verlinkt (SHOW_ARCHITEKTEN_PAGE = true)
 - [x] Logo Reinhardt Energieberatung eingebunden (public/library/reinhardt-energieberatung-logo.png)

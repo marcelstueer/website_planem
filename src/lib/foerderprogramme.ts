@@ -177,8 +177,12 @@ export const foerderprogramme: Foerderprogramm[] = [
 ];
 
 /** Filter der Förderseite: je Gruppe eine Auswahl, "alle" lässt die Gruppe offen. */
-export function filterProgramme(list: Foerderprogramm[], zielgruppe: FoerderZielgruppe | "alle", thema: FoerderThema | "alle") {
-  return list.filter((p) => (zielgruppe === "alle" || p.zielgruppen.includes(zielgruppe)) && (thema === "alle" || p.thema === thema));
+export function filterProgramme(list: Foerderprogramm[], zielgruppe: FoerderZielgruppe | "alle", thema: FoerderThema | "alle", suchbegriff = "") {
+  const begriffe = suchbegriff.trim().toLocaleLowerCase("de").split(/\s+/).filter(Boolean);
+  return list.filter((p) => {
+    const text = [p.titel, p.situation, p.hilfe, p.vorteil, ...p.eckdaten, quelleDomain(p.quelleUrl)].join(" ").toLocaleLowerCase("de");
+    return (zielgruppe === "alle" || p.zielgruppen.includes(zielgruppe)) && (thema === "alle" || p.thema === thema) && begriffe.every((begriff) => text.includes(begriff));
+  });
 }
 
 /** Anzeige-Domain der Quelle ohne "www.". */
