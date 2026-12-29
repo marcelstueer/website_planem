@@ -51,7 +51,7 @@ export const foerderprogramme: Foerderprogramm[] = [
     thema: "mobilitaet",
     situation: "Die Beleuchtung in Sporthalle, Bauhof oder Schule ist veraltet und verbraucht viel Strom. Fahrräder stehen ungeordnet vor Rathaus, Schule oder Bahnhof, und für das Thema Mobilität fehlt im Haus die Zeit, es strukturiert anzugehen. Gleichzeitig ist das Budget knapp.",
     hilfe: "Wir klären mit Ihnen, welche Maßnahmen förderfähig sind und sich lohnen – von der Fokusberatung zum Thema Mobilität über die Planung von Radabstellanlagen und Mobilitätsstationen bis zur energetischen Bewertung der Hallenbeleuchtung. Für den Antrag liefern wir die fachlichen Grundlagen, zum Beispiel den Nachweis der geforderten Treibhausgaseinsparung.",
-    vorteil: "Der Bund übernimmt je nach Maßnahme 25 bis 70 % der Kosten, finanzschwache Kommunen erhalten bis zu 90 %. Anträge sind ganzjährig möglich: Sie starten, sobald der Bedarf da ist, ohne auf ein Förderfenster zu warten.",
+    vorteil: "Der Bund übernimmt je nach Maßnahme 25 bis 70 % der Kosten, finanzschwache Kommunen erhalten bis zu 90 %. Anträge sind weiterhin ganzjährig möglich. Wichtig für 2027: Wegen des Bundeshaushalts werden neue Anträge voraussichtlich erst im 1. Quartal 2028 bewilligt – planen Sie den Zeitraum bis zur Bewilligung deshalb von Anfang an mit ein.",
     eckdaten: [
       "Fördergeber: Bund, Nationale Klimaschutzinitiative (BMUKN); Projektträger: ZUG gGmbH",
       "Für: Kommunen und ihre Betriebe und Einrichtungen, Unternehmen mit mind. 25 % kommunaler Beteiligung, Zweckverbände, gemeinnützige Träger sowie gemeinnützige Vereine für die von ihnen betriebenen Einrichtungen (z. B. Sporthallen)",
@@ -59,9 +59,11 @@ export const foerderprogramme: Foerderprogramm[] = [
       "Fokusberatung, z. B. zum Thema Mobilität: 70 % (finanzschwache Kommunen 90 %)",
       "Radabstellanlagen und Mobilitätsstationen: 50 % (finanzschwache Kommunen 65 %)",
       "Anträge ganzjährig; Richtlinie gilt bis 31.12.2027 (Beihilfen nach AGVO bis 30.06.2027)",
+      "Wichtig ab 2027: Ab 16.01.2027 keine neuen Anträge mehr für Außen- und Straßenbeleuchtung (Nr. 4.2.1); die Beleuchtung von Sportanlagen bleibt förderfähig. Anträge, die ab 2027 eingehen, werden voraussichtlich erst im 1. Quartal 2028 bewilligt; bereits bewilligte Mittel werden weiter ausgezahlt.",
+      "Quelle Änderungen 2027: Bundesumweltministerium, Pressemitteilung „Bundeshaushalt 2027: Anpassungen am Förderangebot der NKI“ – https://www.bundesumweltministerium.de/pressemitteilung/bundeshaushalt-2027-anpassungen-am-foerderangebot-der-nki",
     ],
     quelleUrl: "https://www.klimaschutz.de/sites/default/files/dateien/241010%20KRL2024_bf.pdf",
-    stand: "16.12.2026",
+    stand: "29.12.2026",
   },
   {
     id: "progres-ladeinfrastruktur-konzept",
